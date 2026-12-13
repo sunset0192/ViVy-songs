@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>名雪薇薇ViVy 演唱紀錄查詢</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans pb-20 selection:bg-sky-500 selection:text-white">
+  <!-- 頂部標題區 -->
+  <header class="bg-gradient-to-b from-slate-900 via-slate-900/95 to-slate-950 border-b border-sky-500/20 py-8 px-2 sm:px-5 text-center shadow-xl mb-6">
+    <h1 class="text-[clamp(17px,5.2vw,24px)] sm:text-5xl font-extrabold text-sky-400 tracking-normal sm:tracking-wider whitespace-nowrap mb-2 drop-shadow-[0_0_15px_rgba(56,189,248,0.3)]">
+      👑 名雪薇薇 演唱紀錄查詢 🤍
+    </h1>
+    <p class="text-slate-400 text-base sm:text-base max-w-2xl mx-auto">
+      輸入歌名、原唱、歌回日期或名稱秒查演唱紀錄，點擊 ▶播放 前往 YouTube 聆聽
+    </p>
+    <div class="text-xs sm:text-sm text-slate-400 flex flex-wrap items-center justify-center gap-x-2 gap-y-1.5 mt-3">
+      <a href="https://www.youtube.com/@NayukiViVych" target="_blank" class="px-2.5 py-1 rounded-full bg-slate-800/80 hover:bg-slate-800 text-sky-400 hover:text-sky-300 font-semibold transition border border-slate-700/60">💠YouTube ↗</a>
+      <a href="https://twitter.com/Nayuki_Vivy" target="_blank" class="px-2.5 py-1 rounded-full bg-slate-800/80 hover:bg-slate-800 text-sky-400 hover:text-sky-300 font-semibold transition border border-slate-700/60">💠Twitter ↗</a>
+      <a href="https://www.instagram.com/nayukivivy" target="_blank" class="px-2.5 py-1 rounded-full bg-slate-800/80 hover:bg-slate-800 text-sky-400 hover:text-sky-300 font-semibold transition border border-slate-700/60">💠Instagram ↗</a>
+      <a href="https://www.facebook.com/people/%E5%90%8D%E9%9B%AA%E8%96%87%E8%96%87Nayuki-Vivy/100075998981253/#" target="_blank" class="px-2.5 py-1 rounded-full bg-slate-800/80 hover:bg-slate-800 text-sky-400 hover:text-sky-300 font-semibold transition border border-slate-700/60">💠Facebook ↗</a>
+      <a href="https://reurl.cc/5vXQjq" target="_blank" class="px-2.5 py-1 rounded-full bg-slate-800/80 hover:bg-slate-800 text-sky-400 hover:text-sky-300 font-semibold transition border border-slate-700/60">💠Discord ↗</a>
+      <a href="https://reurl.cc/DAGakN" target="_blank" class="px-2.5 py-1 rounded-full bg-slate-800/80 hover:bg-slate-800 text-sky-400 hover:text-sky-300 font-semibold transition border border-slate-700/60">💠TikTok ↗</a>
+    </div>
+
+    <!-- 關於雪豹超連結、頁面切換、找歌手、歌回總覽與隨機抽一首歌列 -->
+    <nav class="flex flex-wrap justify-center gap-2.5 mt-5">
+      <a href="https://youtu.be/aPAY346JBZo?si=4EuWG39KzC2xgJAj" target="_blank" rel="noopener noreferrer"
+         class="inline-flex items-center px-4 py-2 rounded-xl text-sm sm:text-base font-bold bg-slate-800/90 text-slate-300 hover:bg-slate-700 transition border border-slate-700/60">
+        👑 關於雪豹↗
+      </a>
+      <button type="button" data-page="songs" class="page-tab px-4 py-2 rounded-xl text-sm sm:text-base font-bold bg-sky-500 text-slate-950 transition shadow">
+        🎤 歌曲庫
+      </button>
+      <button type="button" id="artistModalBtn" class="nav-blue-btn px-4 py-2 rounded-xl text-sm sm:text-base font-bold bg-slate-800/90 text-slate-300 hover:bg-slate-700 transition border border-slate-700/60">
+        🎤 找歌手
+      </button>
+      <button type="button" data-page="streams" class="page-tab px-4 py-2 rounded-xl text-sm sm:text-base font-bold bg-slate-800/90 text-slate-300 hover:bg-slate-700 transition border border-slate-700/60">
+        📓 歌回總覽
+      </button>
+      <button type="button" id="randomPickBtn" class="px-4 py-2 rounded-xl text-sm sm:text-base font-bold bg-gradient-to-r from-amber-400 to-pink-400 hover:from-amber-300 hover:to-pink-300 text-slate-950 transition shadow-md shadow-amber-950/30">
+        🎲 隨機抽一首歌
+      </button>
+    </nav>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 space-y-4">
+    <!-- 第一頁：演唱紀錄查詢 -->
+    <section id="songsPage" class="space-y-4">
+      <!-- 搜尋與排序工具列 -->
+      <div class="bg-slate-900/85 backdrop-blur p-3.5 sm:p-4 rounded-2xl border border-sky-500/25 shadow-lg shadow-sky-950/20 space-y-3">
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <div class="relative flex-1">
+            <input type="text" id="searchInput" placeholder="🔍 搜尋歌名、原唱、歌回日期（例如：愛人錯過、告五人、2026-11）..."
+                   class="w-full bg-slate-950/90 border border-slate-800 rounded-xl pl-4 pr-10 py-2.5 text-base sm:text-base focus:outline-none focus:border-sky-400 text-slate-200 placeholder-slate-500 transition">
+            <button id="clearSearchBtn" type="button" title="清除搜尋"
+                    class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-200 text-xs px-2 py-1 rounded-md bg-slate-800/80 transition">
+              ✕
+            </button>
+          </div>
+          <select id="sortSelect"
+                  class="bg-slate-950/90 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-sky-400 text-slate-200 transition">
+            <option value="all">🏷️ 全部顯示</option>
+            <option value="favorites">⭐ 收藏</option>
+            <option value="original">🎤 Original 原創曲</option>
+            <option value="cover">🎵 Cover 翻唱</option>
+            <option value="recent">📅 最近日期優先</option>
+            <option value="oldest">📆 最舊日期優先</option>
+          </select>
+        </div>
+
+        <!-- 語言快捷篩選列 -->
+        <div id="langBar" class="flex flex-wrap items-center gap-1.5 pt-1 border-t border-slate-800/70">
+          <button type="button" data-lang="all" class="lang-pill px-3 py-1 rounded-full text-base font-semibold bg-sky-500 text-white transition">全部語言</button>
+          <button type="button" data-lang="zh" class="lang-pill px-3 py-1 rounded-full text-base font-semibold bg-slate-800/90 text-slate-300 hover:bg-slate-700 transition">華語</button>
+          <button type="button" data-lang="jp" class="lang-pill px-3 py-1 rounded-full text-base font-semibold bg-slate-800/90 text-slate-300 hover:bg-slate-700 transition">日文</button>
+          <button type="button" data-lang="en" class="lang-pill px-3 py-1 rounded-full text-base font-semibold bg-slate-800/90 text-slate-300 hover:bg-slate-700 transition">英文</button>
+          <button type="button" data-lang="other" class="lang-pill px-3 py-1 rounded-full text-base font-semibold bg-slate-800/90 text-slate-300 hover:bg-slate-700 transition">其他語言</button>
+        </div>
+      </div>
+
+      <!-- 資料統計提示 -->
+      <div class="flex flex-wrap justify-between items-center gap-2 px-2 text-base sm:text-sm text-slate-400">
+        <div>
+          符合歌曲：<strong id="totalSongs" class="text-sky-400">0</strong> 首
+        </div>
+        <span id="displayHint" class="text-sm text-slate-500">每首歌預設顯示最新 2 筆紀錄</span>
+      </div>
+
+      <!-- 歌曲清單顯示區 -->
+      <div id="songList" class="space-y-3"></div>
+
+      <!-- 載入更多按鈕區 -->
+      <div id="loadMoreWrap" class="hidden pt-2 text-center">
+        <button id="loadMoreBtn" type="button"
+                class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-sky-300 text-sm font-semibold border border-sky-500/30 transition shadow">
+          顯示更多歌曲
+        </button>
+      </div>
+    </section>
+
+    <!-- 第二頁：歌回總覽 -->
+    <section id="streamsPage" class="hidden space-y-4">
+      <div class="bg-slate-900/85 backdrop-blur p-3.5 sm:p-4 rounded-2xl border border-sky-500/25 shadow-lg space-y-3">
+        <div class="flex flex-wrap justify-between items-center gap-2">
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-sky-300">📓 歷次歌回清單</h2>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1">依條件快速篩選與排序，點開任一歌回即可查看該場的歌單與時間軸。</p>
+          </div>
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <!-- 快速索引（排序與類型） -->
+            <select id="streamQuickIndexSelect"
+                    class="bg-slate-950/90 border border-slate-800 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:border-sky-400 text-slate-200 transition">
+              <option value="newest">📅 日期由新到舊</option>
+              <option value="oldest">📆 日期由舊到新</option>
+              <option value="utawaku">🎤 歌回</option>
+              <option value="utazatsu">💬 歌枠 / 歌雜</option>
+            </select>
+            <span class="text-xs sm:text-base text-slate-400">共 <strong id="totalStreams" class="text-sky-400">0</strong> 場歌回</span>
+          </div>
+        </div>
+
+        <!-- 年份快捷標籤列（按年份歸納） -->
+        <div id="streamYearBar" class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-800/70"></div>
+      </div>
+      <div id="streamList" class="space-y-3"></div>
+    </section>
+  </main>
+
+  <!-- 隨機抽一首歌彈窗 -->
+  <div id="randomModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+    <div class="bg-slate-900 border border-sky-400/40 rounded-2xl max-w-xl w-full max-h-[85vh] flex flex-col shadow-2xl shadow-sky-950/50 overflow-hidden">
+      <!-- 彈窗頂部 -->
+      <div class="flex items-center justify-between px-5 py-3.5 bg-slate-950/90 border-b border-slate-800">
+        <div class="flex items-center gap-2">
+          <span class="text-lg">🎲</span>
+          <h2 class="text-base sm:text-lg font-extrabold text-amber-300 tracking-wide">恭喜你抽到</h2>
+        </div>
+        <button type="button" id="closeRandomModalBtn" title="關閉"
+                class="text-slate-400 hover:text-white bg-slate-800/80 hover:bg-slate-700 px-2.5 py-1 rounded-lg text-sm font-bold transition">
+          ✕
+        </button>
+      </div>
+
+      <!-- 彈窗內容區 -->
+      <div id="randomModalBody" class="p-5 overflow-y-auto space-y-4"></div>
+
+      <!-- 彈窗底部操作鈕 -->
+      <div class="flex items-center justify-end gap-2.5 px-5 py-3.5 bg-slate-950/90 border-t border-slate-800">
+        <button type="button" id="rerollRandomBtn"
+                class="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-pink-400 hover:from-amber-300 hover:to-pink-300 text-slate-950 text-sm font-extrabold transition shadow">
+          🔄 再抽一首
+        </button>
+        <button type="button" id="closeRandomFooterBtn"
+                class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-semibold transition">
+          關閉
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 找歌手彈窗 -->
+  <div id="artistModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+    <div class="bg-slate-900 border border-sky-400/40 rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl shadow-sky-950/50 overflow-hidden">
+      <!-- 彈窗頂部 -->
+      <div class="flex items-center justify-between px-5 py-3.5 bg-slate-950/90 border-b border-slate-800">
+        <div class="flex items-center gap-2">
+          <span id="artistModalHeaderIcon" class="text-lg">🎤</span>
+          <h2 id="artistModalTitle" class="text-base sm:text-lg font-extrabold text-sky-300 tracking-wide">原唱歌手列表</h2>
+        </div>
+        <button type="button" id="closeArtistModalBtn" title="關閉"
+                class="text-slate-400 hover:text-white bg-slate-800/80 hover:bg-slate-700 px-2.5 py-1 rounded-lg text-sm font-bold transition">
+          ✕
+        </button>
+      </div>
+
+      <!-- 彈窗內容區 -->
+      <div id="artistModalBody" class="p-5 overflow-y-auto space-y-4"></div>
+
+      <!-- 彈窗底部操作鈕 -->
+      <div class="flex items-center justify-between gap-2.5 px-5 py-3.5 bg-slate-950/90 border-t border-slate-800">
+        <button type="button" id="backToArtistListBtn"
+                class="hidden px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-sm font-bold transition">
+          ← 返回歌手列表
+        </button>
+        <button type="button" id="closeArtistFooterBtn"
+                class="ml-auto px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-semibold transition">
+          關閉
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 回到頂部按鈕 -->
+  <button id="backToTopBtn" type="button" title="回到頂部"
+          class="hidden fixed bottom-5 right-5 z-30 px-3.5 py-2.5 rounded-full bg-sky-500 hover:bg-sky-400 text-slate-950 text-base font-extrabold shadow-lg shadow-sky-950/60 transition">
+    ↑ 頂部TOP
+  </button>
+
+  <script src="songs.js"></script>
+  <script>
+    const INITIAL_VISIBLE_SONGS = 20;
+    const PREVIEW_RECORDS_COUNT = 2;
+    const FAVORITES_STORAGE_KEY = 'vivy_favorite_songs_v1';
+
+    let currentPage = 'songs';
+    let isArtistModalActive = false;
+    let selectedLang = 'all';
+    let selectedStreamYear = 'all';
+    let streamQuickIndex = 'newest';
+    let visibleLimit = INITIAL_VISIBLE_SONGS;
+    let lastRandomTitle = '';
+    let lastPickedSongObj = null;
+    let selectedArtistKey = null;
+    const expandedTitles = new Set();
+    const expandedStreams = new Set();
+
+    const SIMPLIFIED_TO_TRADITIONAL = {
+      '猫': '貓',
+      '颖': '穎',
+      '国': '國',
+      '爱': '愛',
+      '飞': '飛',
+      '风': '風',
+      '叶': '葉',
+      '龙': '龍',
+      '东': '東',
+      '书': '書',
+      '听': '聽',
+      '声': '聲',
+      '乐': '樂',
+      '梦': '夢',
+      '恋': '戀',
+      '泪': '淚',
+      '节': '節',
+      '语': '語',
+      '话': '話',
+      '说': '說',
+      '请': '請',
+      '谁': '誰',
+      '这': '這',
+      '里': '裡',
+      '门': '門',
+      '间': '間',
+      '时': '時',
+      '发': '發',
+      '头': '頭',
+      '样': '樣',
+      '欢': '歡',
+      '气': '氣',
+      '电': '電',
+      '视': '視',
+      '开': '開',
+      '关': '關',
+      '长': '長',
+      '见': '見',
+      '觉': '覺',
+      '边': '邊',
+      '还': '還',
+      '进': '進',
+      '过': '過',
+      '远': '遠',
+      '连': '連',
+      '运': '運',
+      '动': '動',
+      '单': '單',
+      '双': '雙',
+      '对': '對',
+      '专': '專',
+      '业': '業',
+      '义': '義',
+      '丽': '麗',
+      '云': '雲',
+      '亚': '亞',
+      '产': '產',
+      '亲': '親',
+      '体': '體',
+      '备': '備',
+      '复': '復',
+      '奖': '獎',
+      '学': '學',
+      '实': '實',
+      '层': '層',
+      '岛': '島',
+      '峡': '峽',
+      '币': '幣',
+      '师': '師',
+      '带': '帶',
+      '张': '張',
+      '强': '強',
+      '态': '態',
+      '战': '戰',
+      '戏': '戲',
+      '户': '戶',
+      '扫': '掃',
+      '护': '護',
+      '报': '報',
+      '担': '擔',
+      '拟': '擬',
+      '择': '擇',
+      '损': '損',
+      '摇': '搖',
+      '摄': '攝',
+      '支': '支',
+      '败': '敗',
+      '数': '數',
+      '断': '斷',
+      '无': '無',
+      '旧': '舊',
+      '显': '顯',
+      '晓': '曉',
+      '曲': '曲',
+      '更': '更',
+      '会': '會',
+      '月': '月',
+      '来': '來'
+    };
+
+    function toTraditionalChars(str) {
+      return Array.from(str)
+        .map(ch => SIMPLIFIED_TO_TRADITIONAL[ch] || ch)
+        .join('');
+    }
+
+    function cleanDisplayLabel(val, fallback) {
+      const cleaned = String(val || '')
+        .replace(/[\u200B-\u200D\uFEFF]/g, '')
+        .replace(/\u3000/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+      return cleaned || fallback;
+    }
+
+    function normalizeArtistKey(artist) {
+      const base = cleanDisplayLabel(artist, '未標註')
+        .normalize('NFKC')
+        .replace(/\s+/g, '');
+      return toTraditionalChars(base).toLowerCase();
+    }
+
+    function normalizeSongTitleKey(title) {
+      const base = cleanDisplayLabel(title, '未標註歌名')
+        .normalize('NFKC')
+        .replace(/\s+/g, '');
+      return toTraditionalChars(base).toLowerCase();
+    }
+
+    function loadFavoriteKeys() {
+      try {
+        const raw = localStorage.getItem(FAVORITES_STORAGE_KEY);
+        if (!raw) return new Set();
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          return new Set(parsed.map(k => normalizeSongTitleKey(k)));
+        }
+      } catch (e) {}
+      return new Set();
+    }
+
+    const favoriteSongKeys = loadFavoriteKeys();
+
+    function saveFavoriteKeys() {
+      try {
+        localStorage.setItem(FAVORITES_STORAGE_KEY, JSON.stringify(Array.from(favoriteSongKeys)));
+      } catch (e) {}
+    }
+
+    function isSongFavorited(title) {
+      return favoriteSongKeys.has(normalizeSongTitleKey(title));
+    }
+
+    function toggleFavoriteSong(encodedTitle) {
+      const title = decodeURIComponent(encodedTitle);
+      const key = normalizeSongTitleKey(title);
+      if (favoriteSongKeys.has(key)) {
+        favoriteSongKeys.delete(key);
+      } else {
+        favoriteSongKeys.add(key);
+      }
+      saveFavoriteKeys();
+
+      if (currentPage === 'songs') {
+        render();
+      }
+      if (!document.getElementById('artistModal').classList.contains('hidden')) {
+        renderArtistModal();
+      }
+      if (!document.getElementById('randomModal').classList.contains('hidden') && lastPickedSongObj) {
+        renderRandomModalBody(lastPickedSongObj);
+      }
+    }
+
+    function renderStarButtonHtml(title, extraClass = '') {
+      const fav = isSongFavorited(title);
+      const starClass = fav
+        ? 'text-amber-400 border-amber-400/50 bg-amber-400/15 hover:bg-amber-400/25'
+        : 'text-slate-400 border-slate-700/80 bg-slate-950/80 hover:text-amber-300 hover:border-amber-400/40';
+      return `
+        <button type="button"
+                onclick="toggleFavoriteSong('${encodeURIComponent(title)}')"
+                title="${fav ? '取消收藏' : '加入收藏'}"
+                aria-label="${fav ? '取消收藏' : '加入收藏'}"
+                class="inline-flex items-center justify-center w-8 h-8 rounded-full border text-lg leading-none transition shrink-0 ${starClass} ${extraClass}">
+          ${fav ? '★' : '☆'}
+        </button>
+      `;
+    }
+
+    function buildYouTubeTimestampUrl(rec) {
+      return `https://youtu.be/${rec.vid}${rec.sec > 0 ? '?t=' + rec.sec : ''}`;
+    }
+
+    function fallbackCopy(text, onSuccess) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        onSuccess();
+      } catch (e) {
+        alert('複製失敗，請手動複製：' + text);
+      } finally {
+        document.body.removeChild(ta);
+      }
+    }
+
+    function copyTimestampLink(url, btnEl) {
+      const onSuccess = () => {
+        if (!btnEl) return;
+        const origText = btnEl.dataset.origText || btnEl.innerText;
+        btnEl.dataset.origText = origText;
+        btnEl.innerText = '✓ 已複製';
+        btnEl.classList.add('bg-emerald-500', 'text-slate-950');
+        btnEl.classList.remove('bg-slate-800', 'text-slate-200');
+        if (btnEl._copyTimer) clearTimeout(btnEl._copyTimer);
+        btnEl._copyTimer = setTimeout(() => {
+          btnEl.innerText = origText;
+          btnEl.classList.remove('bg-emerald-500', 'text-slate-950');
+          btnEl.classList.add('bg-slate-800', 'text-slate-200');
+        }, 1500);
+      };
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(url).then(onSuccess).catch(() => fallbackCopy(url, onSuccess));
+      } else {
+        fallbackCopy(url, onSuccess);
+      }
+    }
+
+    function parseDateMs(dateStr) {
+      if (!dateStr) return 0;
+      const parts = String(dateStr).trim().split('-').map(Number);
+      if (parts.length !== 3 || parts.some(isNaN)) return 0;
+      return new Date(parts[0], parts[1] - 1, parts[2]).getTime();
+    }
+
+    function extractYear(dateStr) {
+      if (!dateStr) return '';
+      const parts = String(dateStr).trim().split('-');
+      return parts[0] && /^\d{4}$/.test(parts[0]) ? parts[0] : '';
+    }
+
+    function matchesDateKeyword(dateStr, rawKeyword) {
+      if (!dateStr || !rawKeyword) return false;
+      const dateParts = String(dateStr).trim().split('-').map(Number);
+      if (dateParts.length !== 3 || dateParts.some(isNaN)) return false;
+
+      const [rYear, rMonth, rDay] = dateParts;
+
+      const cleaned = rawKeyword
+        .trim()
+        .toLowerCase()
+        .replace(/年|月/g, '-')
+        .replace(/日/g, '')
+        .replace(/[/.]/g, '-')
+        .replace(/-+/g, '-')
+        .replace(/^-|-$/g, '');
+
+      if (!/^\d+(-\d+){0,2}$/.test(cleaned)) return false;
+
+      const qParts = cleaned.split('-').map(Number);
+
+      if (qParts.length === 1) {
+        return String(rYear).includes(cleaned);
+      }
+      if (qParts.length === 2) {
+        return rYear === qParts[0] && rMonth === qParts[1];
+      }
+      if (qParts.length === 3) {
+        return rYear === qParts[0] && rMonth === qParts[1] && rDay === qParts[2];
+      }
+      return false;
+    }
+
+    function getRecordTagRank(rec) {
+      const tag = (rec.tag || '').toLowerCase();
+      if (tag === 'original') return 1;
+      if (tag === 'cover') return 2;
+      return 3;
+    }
+
+    function getPinRank(records) {
+      if (records.some(r => r.tag && r.tag.toLowerCase() === 'original')) return 1;
+      if (records.some(r => r.tag && r.tag.toLowerCase() === 'cover')) return 2;
+      return 3;
+    }
+
+    function isNormalStreamRecord(rec) {
+      const streamTitle = String(rec.streamTitle || '').trim();
+      return streamTitle.includes('歌回') || streamTitle.includes('歌枠') || streamTitle.includes('歌雜');
+    }
+
+    function syncBlueNavButtons() {
+      document.querySelectorAll('.page-tab').forEach(btn => {
+        const active = !isArtistModalActive && btn.dataset.page === currentPage;
+        btn.classList.toggle('bg-sky-500', active);
+        btn.classList.toggle('text-slate-950', active);
+        btn.classList.toggle('shadow', active);
+        btn.classList.toggle('bg-slate-800/90', !active);
+        btn.classList.toggle('text-slate-300', !active);
+        btn.classList.toggle('hover:bg-slate-700', !active);
+        btn.classList.toggle('border', !active);
+        btn.classList.toggle('border-slate-700/60', !active);
+      });
+
+      const artistBtn = document.getElementById('artistModalBtn');
+      artistBtn.classList.toggle('bg-sky-500', isArtistModalActive);
+      artistBtn.classList.toggle('text-slate-950', isArtistModalActive);
+      artistBtn.classList.toggle('shadow', isArtistModalActive);
+      artistBtn.classList.toggle('bg-slate-800/90', !isArtistModalActive);
+      artistBtn.classList.toggle('text-slate-300', !isArtistModalActive);
+      artistBtn.classList.toggle('hover:bg-slate-700', !isArtistModalActive);
+      artistBtn.classList.toggle('border', !isArtistModalActive);
+      artistBtn.classList.toggle('border-slate-700/60', !isArtistModalActive);
+    }
+
+    function switchPage(pageName) {
+      currentPage = pageName;
+      isArtistModalActive = false;
+      syncBlueNavButtons();
+      document.getElementById('songsPage').classList.toggle('hidden', pageName !== 'songs');
+      document.getElementById('streamsPage').classList.toggle('hidden', pageName !== 'streams');
+
+      if (pageName === 'streams') {
+        renderStreamsPage();
+      } else {
+        render();
+      }
+    }
+
+    function updateLangPills() {
+      document.querySelectorAll('.lang-pill').forEach(btn => {
+        const active = btn.dataset.lang === selectedLang;
+        btn.classList.toggle('bg-sky-500', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('bg-slate-800/90', !active);
+        btn.classList.toggle('text-slate-300', !active);
+      });
+    }
+
+    function render() {
+      const searchInput = document.getElementById('searchInput');
+      const keyword = searchInput.value.trim().toLowerCase();
+      const sortSelectEl = document.getElementById('sortSelect');
+      let sort = sortSelectEl.value;
+      if (sort === 'count') {
+        sort = 'all';
+        sortSelectEl.value = 'all';
+      }
+
+      document.getElementById('clearSearchBtn').classList.toggle('hidden', keyword.length === 0);
+
+      const indexedFiltered = [];
+      songsDatabase.forEach((r, rawIndex) => {
+        const matchKeyword = !keyword ||
+          (r.title && r.title.toLowerCase().includes(keyword)) ||
+          (r.artist && r.artist.toLowerCase().includes(keyword)) ||
+          (r.streamTitle && r.streamTitle.toLowerCase().includes(keyword)) ||
+          matchesDateKeyword(r.date, keyword);
+
+        const matchLang = selectedLang === 'all' || r.lang === selectedLang;
+
+        if (sort === 'favorites') {
+          if (matchKeyword && matchLang && isSongFavorited(r.title)) {
+            indexedFiltered.push({ record: r, rawIndex });
+          }
+          return;
+        }
+        if (sort === 'original') {
+          if (matchKeyword && matchLang && (r.tag && r.tag.toLowerCase() === 'original')) {
+            indexedFiltered.push({ record: r, rawIndex });
+          }
+          return;
+        }
+        if (sort === 'cover') {
+          if (matchKeyword && matchLang && (r.tag && r.tag.toLowerCase() === 'cover')) {
+            indexedFiltered.push({ record: r, rawIndex });
+          }
+          return;
+        }
+        if (matchKeyword && matchLang) {
+          indexedFiltered.push({ record: r, rawIndex });
+        }
+      });
+
+      const artistFirstIndexMap = {};
+      indexedFiltered.forEach(({ record: r, rawIndex }) => {
+        const aKey = normalizeArtistKey(r.artist);
+        if (artistFirstIndexMap[aKey] === undefined || rawIndex < artistFirstIndexMap[aKey]) {
+          artistFirstIndexMap[aKey] = rawIndex;
+        }
+      });
+
+      const grouped = {};
+      indexedFiltered.forEach(({ record: r, rawIndex }) => {
+        const tKey = normalizeSongTitleKey(r.title);
+        if (!grouped[tKey]) {
+          grouped[tKey] = {
+            title: cleanDisplayLabel(r.title, '未標註歌名'),
+            artist: r.artist,
+            lang: r.lang,
+            firstRawIndex: rawIndex,
+            records: []
+          };
+        }
+        grouped[tKey].records.push({ ...r, rawIndex });
+      });
+
+      let songArray = Object.values(grouped).map(song => {
+        const sortedRecords = [...song.records].sort((a, b) => {
+          if (sort === 'oldest') {
+            return parseDateMs(a.date) - parseDateMs(b.date) || a.rawIndex - b.rawIndex;
+          }
+          const rankDiff = getRecordTagRank(a) - getRecordTagRank(b);
+          if (rankDiff !== 0) return rankDiff;
+          return parseDateMs(b.date) - parseDateMs(a.date);
+        });
+
+        const latestMs = Math.max(...sortedRecords.map(r => parseDateMs(r.date)));
+        const earliestMs = Math.min(...sortedRecords.map(r => parseDateMs(r.date)));
+        const aKey = normalizeArtistKey(song.artist);
+
+        return {
+          ...song,
+          records: sortedRecords,
+          latestMs,
+          earliestMs,
+          pinRank: getPinRank(sortedRecords),
+          artistKey: aKey,
+          artistFirstIndex: artistFirstIndexMap[aKey] ?? song.firstRawIndex
+        };
+      });
+
+      songArray.sort((a, b) => {
+        if (sort === 'recent') {
+          if (b.latestMs !== a.latestMs) {
+            return b.latestMs - a.latestMs;
+          }
+          if (a.artistKey !== b.artistKey) {
+            return a.artistFirstIndex - b.artistFirstIndex;
+          }
+          return a.firstRawIndex - b.firstRawIndex;
+        }
+
+        if (sort === 'oldest') {
+          if (a.earliestMs !== b.earliestMs) {
+            return a.earliestMs - b.earliestMs;
+          }
+          if (a.artistKey !== b.artistKey) {
+            return a.artistFirstIndex - b.artistFirstIndex;
+          }
+          return a.firstRawIndex - b.firstRawIndex;
+        }
+
+        if (a.pinRank !== b.pinRank) {
+          return a.pinRank - b.pinRank;
+        }
+        if (a.artistKey !== b.artistKey) {
+          return a.artistFirstIndex - b.artistFirstIndex;
+        }
+        return a.firstRawIndex - b.firstRawIndex;
+      });
+
+      document.getElementById('totalSongs').innerText = songArray.length;
+
+      const container = document.getElementById('songList');
+      const loadMoreWrap = document.getElementById('loadMoreWrap');
+      const loadMoreBtn = document.getElementById('loadMoreBtn');
+
+      if (songArray.length === 0) {
+        loadMoreWrap.classList.add('hidden');
+        const emptyMsg = sort === 'favorites'
+          ? '目前還沒有收藏的歌曲，點擊歌名旁的 ☆ 即可加入收藏'
+          : '找不到符合的歌曲';
+        container.innerHTML = `
+          <div class="text-center py-12 px-4 text-slate-400 bg-slate-900/60 rounded-2xl border border-slate-800 space-y-3">
+            <div class="text-base">${emptyMsg}</div>
+            <button type="button" onclick="resetFilters()" class="px-4 py-1.5 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 text-xs font-semibold transition">
+              重設所有篩選條件
+            </button>
+          </div>`;
+        return;
+      }
+
+      const shownSongs = songArray.slice(0, visibleLimit);
+      const remainingSongs = songArray.length - shownSongs.length;
+
+      if (remainingSongs > 0) {
+        loadMoreWrap.classList.remove('hidden');
+        loadMoreBtn.innerText = `顯示更多歌曲（還有 ${remainingSongs} 首）`;
+      } else {
+        loadMoreWrap.classList.add('hidden');
+      }
+
+      container.innerHTML = shownSongs.map(song => {
+        const isExpanded = expandedTitles.has(song.title);
+        const hasExtra = song.records.length > PREVIEW_RECORDS_COUNT;
+        const visibleRecords = (isExpanded || !hasExtra)
+          ? song.records
+          : song.records.slice(0, PREVIEW_RECORDS_COUNT);
+        const hiddenCount = song.records.length - PREVIEW_RECORDS_COUNT;
+
+        return `
+          <article class="bg-slate-900/85 backdrop-blur border border-sky-500/20 rounded-2xl p-4 sm:p-5 hover:border-sky-400/50 transition shadow-md">
+            <div class="flex items-start justify-between gap-3 mb-3">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h3 class="text-xl sm:text-2xl font-bold text-white tracking-wide">${song.title}</h3>
+                  ${renderStarButtonHtml(song.title)}
+                </div>
+                <p class="text-sm sm:text-base text-slate-400 mt-0.5">原唱：${song.artist || '未標註'}</p>
+              </div>
+            </div>
+
+            <div class="space-y-1.5 pt-2.5 border-t border-slate-800/80">
+              ${visibleRecords.map(rec => {
+                const isLatest = parseDateMs(rec.date) === song.latestMs;
+                const ytUrl = buildYouTubeTimestampUrl(rec);
+                return `
+                  <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2 bg-slate-950/75 px-3 py-2.5 rounded-xl border border-slate-800/80 hover:border-sky-500/30 transition">
+                    <div class="min-w-0 space-y-0.5">
+                      <div class="flex items-center gap-2 flex-wrap">
+                        <span class="text-xs sm:text-sm text-sky-400 font-semibold shrink-0">📅 ${rec.date}</span>
+                        ${isLatest ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300 font-semibold">最新</span>` : ''}
+                        ${rec.tag ? `<span class="bg-pink-500/20 text-pink-300 px-2 py-0.5 rounded text-[10px] font-semibold uppercase">${rec.tag}</span>` : ''}
+                      </div>
+                      <p class="text-xs sm:text-sm text-slate-300 truncate">${rec.streamTitle}</p>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0 self-end sm:self-center">
+                      <button type="button"
+                              onclick="copyTimestampLink('${ytUrl}', this)"
+                              class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs px-2.5 py-1.5 rounded-lg font-semibold transition border border-slate-700/70">
+                        📋 複製連結
+                      </button>
+                      <a href="${ytUrl}" target="_blank" rel="noopener noreferrer"
+                         class="inline-flex items-center justify-center gap-1 bg-sky-400 hover:bg-sky-300 text-slate-950 text-xs px-3 py-1.5 rounded-lg font-bold transition">
+                        <span>▶ ${rec.time}</span>
+                        <span>↗</span>
+                      </a>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            ${hasExtra ? `
+              <div class="mt-2.5 text-center">
+                <button type="button" onclick="toggleSongRecords('${encodeURIComponent(song.title)}')"
+                        class="w-full py-1.5 rounded-xl bg-slate-950/60 hover:bg-slate-800/90 text-xs font-semibold text-sky-300 border border-slate-800/90 transition">
+                  ${isExpanded ? '▲ 收合較早紀錄' : `▼ 展開其餘 ${hiddenCount} 筆紀錄`}
+                </button>
+              </div>
+            ` : ''}
+          </article>
+        `;
+      }).join('');
+    }
+
+    function selectStreamYear(year) {
+      selectedStreamYear = year;
+      renderStreamsPage();
+    }
+
+    function resetStreamFilters() {
+      selectedStreamYear = 'all';
+      streamQuickIndex = 'newest';
+      document.getElementById('streamQuickIndexSelect').value = 'newest';
+      renderStreamsPage();
+    }
+
+    function renderStreamsPage() {
+      const streamMap = {};
+      songsDatabase.forEach((rec, idx) => {
+        if (!isNormalStreamRecord(rec)) return;
+
+        const key = `${rec.date || ''}__${rec.streamTitle || ''}__${rec.vid || ''}`;
+        if (!streamMap[key]) {
+          streamMap[key] = {
+            key,
+            date: rec.date || '未標註日期',
+            year: extractYear(rec.date),
+            streamTitle: rec.streamTitle || '未標註歌回標題',
+            vid: rec.vid || '',
+            dateMs: parseDateMs(rec.date),
+            firstIdx: idx,
+            songs: []
+          };
+        }
+        streamMap[key].songs.push(rec);
+      });
+
+      const allStreams = Object.values(streamMap);
+
+      const yearSet = new Set();
+      allStreams.forEach(st => {
+        if (st.year) yearSet.add(st.year);
+      });
+      const availableYears = Array.from(yearSet).sort((a, b) => Number(b) - Number(a));
+      if (selectedStreamYear !== 'all' && !yearSet.has(selectedStreamYear)) {
+        selectedStreamYear = 'all';
+      }
+
+      const yearBar = document.getElementById('streamYearBar');
+      const yearPills = [
+        { value: 'all', label: '全部年份' },
+        ...availableYears.map(y => ({ value: y, label: y }))
+      ];
+      yearBar.innerHTML = yearPills.map(item => {
+        const active = item.value === selectedStreamYear;
+        const styleClass = active
+          ? 'bg-sky-500 text-white'
+          : 'bg-slate-800/90 text-slate-300 hover:bg-slate-700';
+        return `
+          <button type="button" onclick="selectStreamYear('${item.value}')"
+                  class="px-3 py-1 rounded-full text-sm sm:text-base font-semibold transition ${styleClass}">
+            ${item.label}
+          </button>
+        `;
+      }).join('');
+
+      const filteredStreams = allStreams.filter(st => {
+        if (selectedStreamYear !== 'all' && st.year !== selectedStreamYear) {
+          return false;
+        }
+        if (streamQuickIndex === 'utawaku') {
+          return st.streamTitle.includes('歌回');
+        }
+        if (streamQuickIndex === 'utazatsu') {
+          return st.streamTitle.includes('歌枠') || st.streamTitle.includes('歌雜');
+        }
+        return true;
+      });
+
+      filteredStreams.sort((a, b) => {
+        if (streamQuickIndex === 'oldest') {
+          return a.dateMs - b.dateMs || a.firstIdx - b.firstIdx;
+        }
+        return b.dateMs - a.dateMs || a.firstIdx - b.firstIdx;
+      });
+
+      document.getElementById('totalStreams').innerText = filteredStreams.length;
+
+      const streamList = document.getElementById('streamList');
+      if (filteredStreams.length === 0) {
+        streamList.innerHTML = `
+          <div class="text-center py-12 px-4 text-slate-400 bg-slate-900/60 rounded-2xl border border-slate-800 space-y-3">
+            <div class="text-base">找不到符合條件的場次</div>
+            <button type="button" onclick="resetStreamFilters()" class="px-4 py-1.5 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 text-xs font-semibold transition">
+              顯示全部歌回場次
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      streamList.innerHTML = filteredStreams.map(st => {
+        const isOpen = expandedStreams.has(st.key);
+        return `
+          <article class="bg-slate-900/85 backdrop-blur border border-sky-500/20 rounded-2xl p-4 sm:p-5 transition">
+            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="text-xs sm:text-sm text-sky-400 font-bold">📅 ${st.date}</span>
+                  <span class="bg-sky-500/10 text-sky-300 text-xs px-2.5 py-0.5 rounded-full font-semibold border border-sky-500/20">
+                    ${st.songs.length} 首歌
+                  </span>
+                </div>
+                <h3 class="text-base sm:text-lg font-bold text-white mt-1">${st.streamTitle}</h3>
+              </div>
+              <button type="button" onclick="toggleStream('${encodeURIComponent(st.key)}')"
+                      class="px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-300 text-xs sm:text-sm font-semibold transition self-start sm:self-center shrink-0">
+                ${isOpen ? '▲ 收合歌單' : '▼ 查看歌單'}
+              </button>
+            </div>
+            ${isOpen ? `
+              <div class="mt-3 pt-3 border-t border-slate-800/80 space-y-1.5">
+                ${st.songs.map(s => {
+                  const ytUrl = buildYouTubeTimestampUrl(s);
+                  return `
+                    <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2 bg-slate-950/75 px-3 py-2 rounded-xl border border-slate-800/80">
+                      <div class="min-w-0">
+                        <span class="text-base font-bold text-slate-100">${s.title}</span>
+                        <span class="text-base text-slate-400 ml-2">原唱：${s.artist || '未標註'}</span>
+                      </div>
+                      <div class="flex items-center gap-1.5 shrink-0 self-end sm:self-center">
+                        <button type="button"
+                                onclick="copyTimestampLink('${ytUrl}', this)"
+                                class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs px-2.5 py-1.5 rounded-lg font-semibold transition border border-slate-700/70">
+                          📋 複製連結
+                        </button>
+                        <a href="${ytUrl}" target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center justify-center gap-1 bg-sky-400 hover:bg-sky-300 text-slate-950 text-xs px-3 py-1.5 rounded-lg font-bold transition">
+                          <span>▶ ${s.time}</span>
+                          <span>↗</span>
+                        </a>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            ` : ''}
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderRandomModalBody(picked) {
+      const sortedRecords = [...picked.records].sort((a, b) => {
+        const rankDiff = getRecordTagRank(a) - getRecordTagRank(b);
+        if (rankDiff !== 0) return rankDiff;
+        return parseDateMs(b.date) - parseDateMs(a.date);
+      });
+      const latestMs = Math.max(...sortedRecords.map(r => parseDateMs(r.date)));
+
+      const modalBody = document.getElementById('randomModalBody');
+      modalBody.innerHTML = `
+        <div class="bg-slate-950/80 border border-sky-500/25 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h3 class="text-2xl sm:text-3xl font-extrabold text-white tracking-wide">${picked.title}</h3>
+              ${renderStarButtonHtml(picked.title)}
+            </div>
+            <p class="text-sm sm:text-base text-slate-400 mt-1">原唱：${picked.artist || '未標註'}</p>
+          </div>
+          <span class="bg-amber-400/15 text-amber-300 text-xs px-3 py-1 rounded-full font-bold border border-amber-400/30 self-start sm:self-center shrink-0">
+            共 ${sortedRecords.length} 個歌回可選
+          </span>
+        </div>
+
+        <div class="space-y-2">
+          <p class="text-xs sm:text-sm text-slate-400 font-semibold">請選擇想聆聽的歌回：</p>
+          ${sortedRecords.map(rec => {
+            const isLatest = parseDateMs(rec.date) === latestMs;
+            const ytUrl = buildYouTubeTimestampUrl(rec);
+            return `
+              <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2 bg-slate-950/80 px-3.5 py-2.5 rounded-xl border border-slate-800 hover:border-sky-400/40 transition">
+                <div class="min-w-0 space-y-0.5">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="text-xs sm:text-sm text-sky-400 font-semibold shrink-0">📅 ${rec.date}</span>
+                    ${isLatest ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300 font-semibold">最新</span>` : ''}
+                    ${rec.tag ? `<span class="bg-pink-500/20 text-pink-300 px-2 py-0.5 rounded text-[10px] font-semibold uppercase">${rec.tag}</span>` : ''}
+                  </div>
+                  <p class="text-xs sm:text-sm text-slate-300 truncate">${rec.streamTitle}</p>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0 self-end sm:self-center">
+                  <button type="button"
+                          onclick="copyTimestampLink('${ytUrl}', this)"
+                          class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs px-2.5 py-1.5 rounded-lg font-semibold transition border border-slate-700/70">
+                    📋 複製連結
+                  </button>
+                  <a href="${ytUrl}" target="_blank" rel="noopener noreferrer"
+                     class="inline-flex items-center justify-center gap-1 bg-sky-400 hover:bg-sky-300 text-slate-950 text-xs px-3.5 py-1.5 rounded-lg font-bold transition">
+                    <span>▶ ${rec.time}</span>
+                    <span>↗</span>
+                  </a>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function openRandomSongModal() {
+      const grouped = {};
+      songsDatabase.forEach(r => {
+        if (!r.title) return;
+        const tKey = normalizeSongTitleKey(r.title);
+        if (!grouped[tKey]) {
+          grouped[tKey] = {
+            title: cleanDisplayLabel(r.title, '未標註歌名'),
+            artist: r.artist,
+            records: []
+          };
+        }
+        grouped[tKey].records.push(r);
+      });
+
+      const allSongs = Object.values(grouped);
+      if (allSongs.length === 0) return;
+
+      let candidates = allSongs;
+      if (allSongs.length > 1 && lastRandomTitle) {
+        candidates = allSongs.filter(s => s.title !== lastRandomTitle);
+      }
+      const picked = candidates[Math.floor(Math.random() * candidates.length)];
+      lastRandomTitle = picked.title;
+      lastPickedSongObj = picked;
+
+      renderRandomModalBody(picked);
+      document.getElementById('randomModal').classList.remove('hidden');
+    }
+
+    function closeRandomSongModal() {
+      document.getElementById('randomModal').classList.add('hidden');
+    }
+
+    function buildArtistDirectory() {
+      const artistMap = new Map();
+
+      songsDatabase.forEach(rec => {
+        const cleanedArtist = cleanDisplayLabel(rec.artist, '未標註');
+        const aKey = normalizeArtistKey(cleanedArtist);
+
+        if (!artistMap.has(aKey)) {
+          artistMap.set(aKey, {
+            key: aKey,
+            artist: cleanedArtist,
+            songsByTitleKey: new Map()
+          });
+        }
+
+        const artistEntry = artistMap.get(aKey);
+        const cleanedTitle = cleanDisplayLabel(rec.title, '未標註歌名');
+        const tKey = normalizeSongTitleKey(cleanedTitle);
+
+        if (!artistEntry.songsByTitleKey.has(tKey)) {
+          artistEntry.songsByTitleKey.set(tKey, {
+            title: cleanedTitle,
+            records: []
+          });
+        }
+        artistEntry.songsByTitleKey.get(tKey).records.push(rec);
+      });
+
+      return Array.from(artistMap.values())
+        .map(item => {
+          const songs = Array.from(item.songsByTitleKey.values())
+            .map(s => {
+              const sortedRecords = [...s.records].sort((a, b) => {
+                const rankDiff = getRecordTagRank(a) - getRecordTagRank(b);
+                if (rankDiff !== 0) return rankDiff;
+                return parseDateMs(b.date) - parseDateMs(a.date);
+              });
+              const latestMs = Math.max(...sortedRecords.map(r => parseDateMs(r.date)));
+              return {
+                ...s,
+                records: sortedRecords,
+                latestMs
+              };
+            })
+            .sort((a, b) => b.records.length - a.records.length || b.latestMs - a.latestMs);
+
+          return {
+            key: item.key,
+            artist: item.artist,
+            songCount: songs.length,
+            songs
+          };
+        })
+        .sort((a, b) =>
+          b.songCount - a.songCount ||
+          a.artist.localeCompare(b.artist, 'zh-Hant')
+        );
+    }
+
+    function renderArtistModal() {
+      const directory = buildArtistDirectory();
+      const headerIconEl = document.getElementById('artistModalHeaderIcon');
+      const titleEl = document.getElementById('artistModalTitle');
+      const bodyEl = document.getElementById('artistModalBody');
+      const backBtn = document.getElementById('backToArtistListBtn');
+
+      if (!selectedArtistKey) {
+        headerIconEl.classList.remove('hidden');
+        headerIconEl.innerText = '🎤';
+        titleEl.innerText = `原唱歌手列表（共 ${directory.length} 位）`;
+        backBtn.classList.add('hidden');
+
+        if (directory.length === 0) {
+          bodyEl.innerHTML = `<div class="text-center py-8 text-slate-400">目前沒有原唱紀錄</div>`;
+          return;
+        }
+
+        bodyEl.innerHTML = `
+          <p class="text-xs sm:text-sm text-slate-400">點擊任一位歌手，查看歌曲庫中收錄的歌名與出現歌回：</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            ${directory.map(item => `
+              <button type="button" onclick="selectArtistInModal('${encodeURIComponent(item.key)}')"
+                      class="text-left bg-slate-950/80 hover:bg-slate-800/90 border border-slate-800 hover:border-sky-400/50 rounded-xl p-3.5 transition flex items-center justify-between gap-2 group">
+                <div class="min-w-0">
+                  <div class="text-base font-bold text-slate-100 group-hover:text-sky-300 truncate transition">${item.artist}</div>
+                </div>
+                <span class="bg-sky-500/15 text-sky-300 text-xs px-2.5 py-1 rounded-full font-bold border border-sky-500/25 shrink-0">
+                  ${item.songCount} 首歌
+                </span>
+              </button>
+            `).join('')}
+          </div>
+        `;
+        return;
+      }
+
+      const currentArtist = directory.find(item => item.key === selectedArtistKey);
+      if (!currentArtist) {
+        selectedArtistKey = null;
+        renderArtistModal();
+        return;
+      }
+
+      headerIconEl.classList.add('hidden');
+      titleEl.innerText = currentArtist.artist;
+      backBtn.classList.remove('hidden');
+
+      bodyEl.innerHTML = `
+        <div class="bg-slate-950/80 border border-sky-500/25 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-white">${currentArtist.artist}</h3>
+            <p class="text-xs sm:text-sm text-slate-400 mt-0.5">收錄 ${currentArtist.songCount} 首歌曲</p>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          ${currentArtist.songs.map(song => `
+            <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-3.5 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <h4 class="text-base sm:text-lg font-bold text-white">${song.title}</h4>
+                ${renderStarButtonHtml(song.title)}
+              </div>
+              <div class="space-y-1.5">
+                ${song.records.map(rec => {
+                  const ytUrl = buildYouTubeTimestampUrl(rec);
+                  return `
+                    <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2 bg-slate-900/90 px-3 py-2 rounded-xl border border-slate-800/80">
+                      <div class="min-w-0 space-y-0.5">
+                        <div class="flex items-center gap-2 flex-wrap">
+                          <span class="text-xs text-sky-400 font-semibold shrink-0">📅 ${rec.date}</span>
+                          ${rec.tag ? `<span class="bg-pink-500/20 text-pink-300 px-2 py-0.5 rounded text-[10px] font-semibold uppercase">${rec.tag}</span>` : ''}
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-300 truncate">${rec.streamTitle}</p>
+                      </div>
+                      <div class="flex items-center gap-1.5 shrink-0 self-end sm:self-center">
+                        <button type="button"
+                                onclick="copyTimestampLink('${ytUrl}', this)"
+                                class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs px-2.5 py-1.5 rounded-lg font-semibold transition border border-slate-700/70">
+                          📋 複製連結
+                        </button>
+                        <a href="${ytUrl}" target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center justify-center gap-1 bg-sky-400 hover:bg-sky-300 text-slate-950 text-xs px-3 py-1.5 rounded-lg font-bold transition">
+                          <span>▶ ${rec.time}</span>
+                          <span>↗</span>
+                        </a>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function openArtistModal() {
+      selectedArtistKey = null;
+      isArtistModalActive = true;
+      syncBlueNavButtons();
+      renderArtistModal();
+      document.getElementById('artistModal').classList.remove('hidden');
+    }
+
+    function selectArtistInModal(encodedKey) {
+      selectedArtistKey = decodeURIComponent(encodedKey);
+      renderArtistModal();
+      document.getElementById('artistModalBody').scrollTop = 0;
+    }
+
+    function closeArtistModal() {
+      document.getElementById('artistModal').classList.add('hidden');
+      selectedArtistKey = null;
+      isArtistModalActive = false;
+      syncBlueNavButtons();
+    }
+
+    function toggleStream(encodedKey) {
+      const key = decodeURIComponent(encodedKey);
+      if (expandedStreams.has(key)) {
+        expandedStreams.delete(key);
+      } else {
+        expandedStreams.add(key);
+      }
+      renderStreamsPage();
+    }
+
+    function toggleSongRecords(encodedTitle) {
+      const title = decodeURIComponent(encodedTitle);
+      if (expandedTitles.has(title)) {
+        expandedTitles.delete(title);
+      } else {
+        expandedTitles.add(title);
+      }
+      render();
+    }
+
+    function resetFilters() {
+      document.getElementById('searchInput').value = '';
+      document.getElementById('sortSelect').value = 'all';
+      selectedLang = 'all';
+      visibleLimit = INITIAL_VISIBLE_SONGS;
+      updateLangPills();
+      render();
+    }
+
+    document.querySelectorAll('.page-tab').forEach(btn => {
+      btn.addEventListener('click', () => switchPage(btn.dataset.page));
+    });
+
+    document.getElementById('streamQuickIndexSelect').addEventListener('change', e => {
+      streamQuickIndex = e.target.value;
+      renderStreamsPage();
+    });
+
+    document.getElementById('randomPickBtn').addEventListener('click', openRandomSongModal);
+    document.getElementById('rerollRandomBtn').addEventListener('click', openRandomSongModal);
+    document.getElementById('closeRandomModalBtn').addEventListener('click', closeRandomSongModal);
+    document.getElementById('closeRandomFooterBtn').addEventListener('click', closeRandomSongModal);
+    document.getElementById('randomModal').addEventListener('click', e => {
+      if (e.target.id === 'randomModal') closeRandomSongModal();
+    });
+
+    document.getElementById('artistModalBtn').addEventListener('click', openArtistModal);
+    document.getElementById('backToArtistListBtn').addEventListener('click', () => {
+      selectedArtistKey = null;
+      renderArtistModal();
+      document.getElementById('artistModalBody').scrollTop = 0;
+    });
+    document.getElementById('closeArtistModalBtn').addEventListener('click', closeArtistModal);
+    document.getElementById('closeArtistFooterBtn').addEventListener('click', closeArtistModal);
+    document.getElementById('artistModal').addEventListener('click', e => {
+      if (e.target.id === 'artistModal') closeArtistModal();
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        closeRandomSongModal();
+        closeArtistModal();
+      }
+    });
+
+    document.getElementById('searchInput').addEventListener('input', () => {
+      visibleLimit = INITIAL_VISIBLE_SONGS;
+      render();
+    });
+
+    document.getElementById('clearSearchBtn').addEventListener('click', () => {
+      document.getElementById('searchInput').value = '';
+      visibleLimit = INITIAL_VISIBLE_SONGS;
+      render();
+    });
+
+    document.getElementById('sortSelect').addEventListener('change', () => {
+      visibleLimit = INITIAL_VISIBLE_SONGS;
+      render();
+    });
+
+    document.querySelectorAll('.lang-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedLang = btn.dataset.lang;
+        visibleLimit = INITIAL_VISIBLE_SONGS;
+        updateLangPills();
+        render();
+      });
+    });
+
+    document.getElementById('loadMoreBtn').addEventListener('click', () => {
+      visibleLimit += INITIAL_VISIBLE_SONGS;
+      render();
+    });
+
+    const backToTopBtn = document.getElementById('backToTopBtn');
+    window.addEventListener('scroll', () => {
+      backToTopBtn.classList.toggle('hidden', window.scrollY < 400);
+    });
+    backToTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    syncBlueNavButtons();
+    render();
+  </script>
+</body>
+</html>
